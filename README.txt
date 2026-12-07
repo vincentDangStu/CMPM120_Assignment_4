@@ -13,6 +13,8 @@ Level Progression (2/2): Level includes a functional exit and victory screen.
 
 Object Interactive (2/2): Players can interact with nearby objects by pressing E. Interactive objects provide instructions, clues, and feedback that help players understand the puzzles.
 
+Level 1 Individual-Vincent Dang (3/3): I designed the Level 1 tilemap and implemented player movement, world borders, object interactions with players and other objects, puzzle mechanics, provided 'juice' to transitions and adjusted puzzle difficulty.
+
 Level 2 Individual-Tianyunran Huang (3/3): I designed the Level 2 tilemap and implemented player movement, collision detection, object interactions, puzzle mechanics, and the user interface. All required puzzles are solvable and allow the player to unlock the final exit.
 
 
