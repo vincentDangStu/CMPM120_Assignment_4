@@ -1,9 +1,11 @@
 import { Start } from './scenes/Start.js';
 import { Level_1 } from './scenes/Level_1/Level_1.js';
+import { Level2 } from './scenes/Level2.js';
+import { Victory } from './scenes/Victory.js';
 
 const config = {
     type: Phaser.AUTO,
-    title: 'CMPM 120 Project Skeleton',
+    title: 'Escape Inc.',
     description: '',
     parent: 'game-container',
     width: 1280,
@@ -12,9 +14,9 @@ const config = {
     physics: {
         default: 'arcade',
     },
-    pixelArt: false,
+    pixelArt: true,
     scene: [
-        Level_1, Start 
+        Start, Level_1, Level2, Victory
     ],
     scale: {
         mode: Phaser.Scale.FIT,
