@@ -15,14 +15,14 @@ export class Level1 extends Phaser.Scene {
     constructor() { super('Level1'); }
 
     preload() {
-        this.load.tilemapTiledJSON('escapeLevel1Map', 'assets/Level1.tmj');
-        this.load.image('escapeLevel1Tiles', 'assets/kenney_micro_roguelike_16px.png');
+        this.load.tilemapTiledJSON('escapeLevel1Map', 'assets/Level_1/Level1.tmj');
+        this.load.image('escapeLevel1Tiles', 'assets/Level_1/kenney_micro_roguelike_16px.png');
     }
 
     create() {
         this.cameras.main.setBackgroundColor('#111721');
         this.map = this.make.tilemap({ key: 'escapeLevel1Map' });
-        const tileset = this.map.addTilesetImage('kenney_micro_roguelike', 'escapeLevel1Tiles');
+        const tileset = this.map.addTilesetImage('kenney_micro_roguelike_16px', 'escapeLevel1Tiles');
         this.add.rectangle(428, 360, 824, 584, 0x405064);
 
         this.layers = {};

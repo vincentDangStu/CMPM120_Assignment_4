@@ -636,7 +636,26 @@
  "tilesets":[
         {
          "firstgid":1,
-         "source":"..\/..\/..\/..\/..\/Downloads\/kenney_micro_roguelike_16px.tsx"
+         "columns":16,
+         "image":"kenney_micro_roguelike_16px.png",
+         "imageheight":160,
+         "imagewidth":256,
+         "margin":0,
+         "name":"kenney_micro_roguelike_16px",
+         "spacing":0,
+         "tilecount":160,
+         "tileheight":16,
+         "tilewidth":16,
+         "tiles":[
+                {
+                 "id":64,
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }]
         }],
  "tilewidth":16,
  "type":"map",

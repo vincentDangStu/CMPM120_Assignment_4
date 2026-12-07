@@ -17,7 +17,7 @@ const config = {
     },
     pixelArt: true,
     scene: [
-        Level1, Level_1, Start, Level2, Victory
+         Start, Level1, Level2, Victory
     ],
     scale: {
         mode: Phaser.Scale.FIT,
