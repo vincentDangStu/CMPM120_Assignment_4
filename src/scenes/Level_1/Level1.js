@@ -150,11 +150,11 @@ export class Level1 extends Phaser.Scene {
                     : 'Complete! Interact with the escape exit';
         this.objectiveText.setText(objective);
         this.progressText.setText(
-            `Pressure plate ${plateOpen ? '✓' : '○'}\\nArchive key ${archiveOpen ? '✓' : '○'}\\nExit code ${codeOpen ? '✓' : '○'}`
+            `Pressure plate ${plateOpen ? '✓' : '○'}\nArchive key ${archiveOpen ? '✓' : '○'}\nExit code ${codeOpen ? '✓' : '○'}`
         );
         this.inventoryText.setText(`Brass key: ${this.items.has('brass_key') ? 'Collected' : 'Not found'}`);
         this.journalText.setText(
-            `Code clues: ${[1,2,3].map(n => this.clues.has(n) ? this.clues.get(n) : '?').join('  ')}\\n` +
+            `Code clues: ${[1,2,3].map(n => this.clues.has(n) ? this.clues.get(n) : '?').join('  ')}\n` +
             `Notes read: ${this.readNotes.size}/3`
         );
 
