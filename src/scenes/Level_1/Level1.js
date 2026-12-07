@@ -1,4 +1,4 @@
-const CELL = 24, MAP_X = 20, MAP_Y = 72;
+const CELL = 24, MAP_X = 20, MAP_Y = 72, MAP_SCALE = 1.5;
 const WHITE = '#edf1f7', GOLD = '#f8cf79', GREEN = '#78e0a6',
       RED = '#ff9a96', MUTED = '#aab8c8';
 
@@ -11,23 +11,34 @@ const LABELS = {
     LevelExit: 'Escape exit', InstructionSign: 'Instruction sign'
 };
 
+const OBJECT_GIDS = {
+    MovableCrate: 93, PressurePlate: 97, PlateGate: 40, BrassKey: 91,
+    StorageDoor: 40, CodeClue: 117, CodeClueSecond: 117,
+    CodeClueThird: 117, ExitKeypad: 113, CodeGate: 40,
+    LevelExit: 130, InstructionSign: 117
+};
+
 export class Level1 extends Phaser.Scene {
     constructor() { super('Level1'); }
 
     preload() {
         this.load.tilemapTiledJSON('escapeLevel1Map', 'assets/Level_1/Level1.tmj');
         this.load.image('escapeLevel1Tiles', 'assets/Level_1/kenney_micro_roguelike_16px.png');
+        this.load.spritesheet('escapeLevel1Sprites', 'assets/Level_1/kenney_micro_roguelike_16px.png', {
+            frameWidth: 16, frameHeight: 16
+        });
     }
 
     create() {
         this.cameras.main.setBackgroundColor('#111721');
         this.map = this.make.tilemap({ key: 'escapeLevel1Map' });
         const tileset = this.map.addTilesetImage('kenney_micro_roguelike_16px', 'escapeLevel1Tiles');
+        this.firstgid = tileset.firstgid;
         this.add.rectangle(428, 360, 824, 584, 0x405064);
 
         this.layers = {};
         for (const name of ['Floor', 'FloorDetails', 'Walls', 'Furniture', 'Decorations']) {
-            this.layers[name] = this.map.createLayer(name, tileset, MAP_X, MAP_Y).setScale(1.5);
+            this.layers[name] = this.map.createLayer(name, tileset, MAP_X, MAP_Y).setScale(MAP_SCALE);
         }
         for (const name of ['Walls', 'Furniture']) this.layers[name].setCollisionByProperty({ collides: true });
 
@@ -41,12 +52,25 @@ export class Level1 extends Phaser.Scene {
         this.modal = null;
 
         for (const raw of this.map.getObjectLayer('Level1Objects').objects) {
+            if (raw.gid) {
+                this.makeTileObjectSprite(raw);
+                continue;
+            }
             const p = Object.fromEntries((raw.properties || []).map(v => [v.name, v.value]));
+            const width = raw.width || this.map.tileWidth;
+            const height = raw.height || this.map.tileHeight;
+            const centerX = raw.x + width / 2;
+            const centerY = raw.y + height / 2;
             const obj = {
-                name: raw.name, type: raw.type, x: p.tileX, y: p.tileY,
-                props: p, open: false, collected: false, sprite: null
+                name: raw.name, type: raw.type,
+                x: Math.floor(centerX / this.map.tileWidth),
+                y: Math.floor(centerY / this.map.tileHeight),
+                visualX: MAP_X + centerX * MAP_SCALE,
+                visualY: MAP_Y + centerY * MAP_SCALE,
+                rotation: raw.rotation || 0,
+                props: p, gid: raw.gid, open: false, collected: false, sprite: null
             };
-            obj.sprite = this.makeObjectVisual(obj);
+            if (obj.type !== 'spawn') obj.sprite = this.makeObjectVisual(obj);
             this.objects.set(obj.name, obj);
         }
 
@@ -56,7 +80,7 @@ export class Level1 extends Phaser.Scene {
         const spawn = this.objects.get('PlayerSpawn');
         this.player = {
             x: spawn.x, y: spawn.y,
-            sprite: this.add.rectangle(0, 0, 17, 20, 0x8fc8ff).setDepth(10)
+            sprite: this.makeSprite(spawn.x, spawn.y, 6, 10)
         };
         this.placeSprite(this.player.sprite, spawn.x, spawn.y);
 
@@ -83,8 +107,30 @@ export class Level1 extends Phaser.Scene {
         sprite.setPosition(p.x, p.y);
     }
 
+    makeSprite(x, y, gid, depth) {
+        const p = this.center(x, y);
+        return this.makeSpriteAt(p.x, p.y, gid, depth);
+    }
+
+    makeSpriteAt(x, y, gid, depth) {
+        return this.add.image(x, y, 'escapeLevel1Sprites', gid - this.firstgid)
+            .setScale(MAP_SCALE).setDepth(depth);
+    }
+
+    makeTileObjectSprite(raw) {
+        const width = raw.width || this.map.tileWidth;
+        const height = raw.height || this.map.tileHeight;
+        const x = MAP_X + (raw.x + width / 2) * MAP_SCALE;
+        const y = MAP_Y + (raw.y - height / 2) * MAP_SCALE;
+        return this.makeSpriteAt(x, y, raw.gid, 5).setAngle(raw.rotation || 0);
+    }
+
     makeObjectVisual(obj) {
-        const p = this.center(obj.x, obj.y);
+        const gid = obj.gid || OBJECT_GIDS[obj.name];
+        const depth = obj.name === 'MovableCrate' ? 6 : 5;
+        if (gid) return this.makeSpriteAt(obj.visualX, obj.visualY, gid, depth).setAngle(obj.rotation);
+
+        const p = { x: obj.visualX, y: obj.visualY };
         const colors = {
             pushable: 0xb77a45, pressure_plate: 0x8d9aa8, gate: 0xd7a94e,
             collectible: 0xf8cf79, locked_door: 0x9b6a43, clue: 0x9bc6e8,
@@ -111,22 +157,32 @@ export class Level1 extends Phaser.Scene {
     }
 
     createHUD() {
-        this.text(20, 14, 'ESCAPE INC.  /  LEVEL 01', 25, WHITE, 810).setFontStyle('bold');
-        this.add.rectangle(1058, 360, 404, 576, 0x1d2634).setStrokeStyle(1, 0x405064);
-        this.text(870, 88, 'OBJECTIVE', 14, GOLD).setFontStyle('bold');
-        this.objectiveText = this.text(870, 112, '', 21).setFontStyle('bold');
-        this.progressText = this.text(870, 180, '', 16, MUTED);
-        this.add.rectangle(1058, 233, 376, 1, 0x405064);
-        this.text(870, 246, 'INVENTORY', 14, GOLD).setFontStyle('bold');
-        this.inventoryText = this.text(870, 270, '', 17);
-        this.journalText = this.text(870, 302, '', 17, MUTED);
-        this.add.rectangle(1058, 407, 376, 1, 0x405064);
-        this.text(870, 420, 'INTERACTION', 14, GOLD).setFontStyle('bold');
-        this.nearText = this.text(870, 444, '', 17, GREEN);
-        this.messageText = this.text(870, 500, '', 18);
-        this.text(870, 622, 'Gold = puzzle object   •   Green = complete', 14, MUTED);
-        this.text(20, 668, 'WASD / Arrows - Move     E - Interact     R - Reset crate', 18, WHITE, 820);
-        this.text(870, 668, 'Level 1 • Learn the escape-room mechanics', 16, MUTED);
+        this.hud = this.add.container(0, 3);
+        const text = (...args) => {
+            const object = this.text(...args);
+            this.hud.add(object);
+            return object;
+        };
+        const rule = (x, y, width) => this.hud.add(
+            this.add.rectangle(x, y, width, 1, 0x405064)
+        );
+
+        text(20, 14, 'ESCAPE INC.  /  LEVEL 01', 25, WHITE, 810).setFontStyle('bold');
+        this.hud.add(this.add.rectangle(1058, 360, 404, 576, 0x1d2634).setStrokeStyle(1, 0x405064));
+        text(870, 88, 'OBJECTIVE', 14, GOLD).setFontStyle('bold');
+        this.objectiveText = text(870, 112, '', 21).setFontStyle('bold');
+        this.progressText = text(870, 180, '', 16, MUTED);
+        rule(1058, 233, 376);
+        text(870, 246, 'INVENTORY', 14, GOLD).setFontStyle('bold');
+        this.inventoryText = text(870, 270, '', 17);
+        this.journalText = text(870, 302, '', 17, MUTED);
+        rule(1058, 407, 376);
+        text(870, 420, 'INTERACTION', 14, GOLD).setFontStyle('bold');
+        this.nearText = text(870, 444, '', 17, GREEN);
+        this.messageText = text(870, 500, '', 18);
+        text(870, 622, 'Gold = puzzle object   •   Green = complete', 14, MUTED);
+        text(20, 668, 'WASD / Arrows - Move     E - Interact     R - Reset crate', 18, WHITE, 820);
+        text(870, 668, 'Level 1 • Learn the escape-room mechanics', 16, MUTED);
     }
 
     showMessage(message, color = WHITE) {
@@ -186,7 +242,7 @@ export class Level1 extends Phaser.Scene {
         if (!obj) { this.nearText.setText('Move next to a marked object.'); return; }
         const p = this.center(obj.x, obj.y);
         this.focus.lineStyle(2.5, 0xffffff, 1).strokeRoundedRect(p.x - 12, p.y - 12, 24, 24, 4);
-        this.nearText.setText(`${this.label(obj)}\\n${obj.type === 'pushable' ? 'Walk into it to push • R resets' : 'E  Interact'}`);
+        this.nearText.setText(`${this.label(obj)}\n${obj.type === 'pushable' ? 'Walk into it to push • R resets' : 'E  Interact'}`);
     }
 
     blocked(x, y) {
@@ -289,7 +345,7 @@ export class Level1 extends Phaser.Scene {
             case 'level_exit':
                 if (this.gatesOpen()) {
                     this.won = true;
-                    this.scene.start('Victory', { level: 1 });
+                    this.scene.start('LevelTransition');
                     return;
                 }
                 this.showMessage('The exit is sealed. Complete the three objectives first.', RED);

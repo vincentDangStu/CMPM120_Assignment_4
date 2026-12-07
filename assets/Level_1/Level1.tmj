@@ -72,7 +72,7 @@
             17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20,
             17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 81, 2, 67, 2, 2, 0, 2, 2, 68, 2, 82,
             17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20,
-            17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20,
+            17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20,
             17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20,
             17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20,
             17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20,
@@ -602,7 +602,7 @@
                         {
                          "name":"message",
                          "type":"string",
-                         "value":"WASD \/ arrows to move. Push the crate onto the plate. Press E to interact."
+                         "value":"WASD \/ arrows to move. \nPush the crate onto the plate. Press E to interact."
                         }, 
                         {
                          "name":"tileX",
@@ -620,136 +620,6 @@
                  "width":16,
                  "x":48,
                  "y":80
-                }, 
-                {
-                 "gid":130,
-                 "height":16,
-                 "id":14,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":16,
-                 "x":416,
-                 "y":64
-                }, 
-                {
-                 "gid":113,
-                 "height":16,
-                 "id":16,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":270,
-                 "type":"",
-                 "visible":true,
-                 "width":16,
-                 "x":432.022603295226,
-                 "y":111.977332659945
-                }, 
-                {
-                 "gid":40,
-                 "height":16,
-                 "id":17,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":16,
-                 "x":416,
-                 "y":96
-                }, 
-                {
-                 "gid":117,
-                 "height":16,
-                 "id":18,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":16,
-                 "x":288,
-                 "y":96
-                }, 
-                {
-                 "gid":117,
-                 "height":16,
-                 "id":19,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":16,
-                 "x":256,
-                 "y":240
-                }, 
-                {
-                 "gid":117,
-                 "height":16,
-                 "id":20,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":16,
-                 "x":288,
-                 "y":240
-                }, 
-                {
-                 "gid":91,
-                 "height":16,
-                 "id":21,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":16,
-                 "x":240,
-                 "y":96
-                }, 
-                {
-                 "gid":97,
-                 "height":16,
-                 "id":22,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":16,
-                 "x":128,
-                 "y":144
-                }, 
-                {
-                 "gid":93,
-                 "height":16,
-                 "id":23,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":16,
-                 "x":80,
-                 "y":144
-                }, 
-                {
-                 "gid":117,
-                 "height":16,
-                 "id":24,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":16,
-                 "x":48,
-                 "y":96
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -784,86 +654,186 @@
                          "type":"bool",
                          "value":true
                         }]
-                },
+                }, 
                 {
                  "id":1,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":3,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":16,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":19,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":29,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":30,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":31,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":32,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":35,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":55,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":56,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":64,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":66,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":67,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":68,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":69,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":80,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":81,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":107,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
-                },
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
                 {
                  "id":121,
-                 "properties":[{"name":"collides","type":"bool","value":true}]
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
                 }],
          "tilewidth":16
         }],
