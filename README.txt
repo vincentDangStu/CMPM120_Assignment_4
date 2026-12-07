@@ -17,7 +17,7 @@ Level 2 Individual-Tianyunran Huang (3/3): I designed the Level 2 tilemap and im
 
 
 Features to Notice
-In Level 2, players must push a crate onto a pressure plate, collect the brass key, and discover three numerical clues to unlock the combination door. The correct combination is 427. In the final room, players must activate the relics in the order of STONE, EMERALD, and FLAME. Completing this sequence unlocks the final gate, allowing players to interact with the exit and reach the victory screen. The interface displays objectives, collected clues, and interaction feedback throughout the level.
+In each of the levels, players must push a crate onto a pressure plate, collect the brass key, and discover three numerical clues to unlock the combination door. The correct combination is 427. In the final room, players must activate the relics in the order of STONE, EMERALD, and FLAME. Completing this sequence unlocks the final gate, allowing players to interact with the exit and reach the victory screen. The interface displays objectives, collected clues, and interaction feedback throughout the level.
 
 
 Asset Credits
