@@ -1,4 +1,5 @@
 import { Start } from './scenes/Start.js';
+import { Level_1 } from './scenes/Level_1/Level_1.js';
 
 const config = {
     type: Phaser.AUTO,
@@ -8,9 +9,12 @@ const config = {
     width: 1280,
     height: 720,
     backgroundColor: '#000000',
+    physics: {
+        default: 'arcade',
+    },
     pixelArt: false,
     scene: [
-        Start
+        Level_1, Start 
     ],
     scale: {
         mode: Phaser.Scale.FIT,
